@@ -1,0 +1,63 @@
+{
+  "title": "RBAC 決策單（範例）",
+  "lede": "decision-sheet skill 的範例：取自 12/9 RBAC 決策單其中三題，示範脈絡圖、截圖與並排選項。",
+  "links": [
+    {"label": "原版 RBAC 決策單", "href": "https://claude.ai/artifact/RB3oSWMeJxK9mrHoNEgDeC"},
+    {"label": "PRD：~/Firstory/PRD/saas-permission-management.md"}
+  ],
+  "groups": [
+    {"id": "g2", "title": "金流", "note": "客服證據跟 12/8「提領只有擁有者」衝突最大。"},
+    {"id": "g7", "title": "版面", "note": ""}
+  ],
+  "decisions": [
+    {
+      "id": "D05", "group": "g2", "top": true,
+      "title": "「送出提領」開放成可指派的權限",
+      "tags": ["新", "推翻 12/8"], "blocks": "Phase 2 權限清單",
+      "context": "12/8 決定提領只有擁有者能做。研究發現處理提領的多半是財務、助理（約 19 則客服、14 個組織）。錢只會匯到擁有者設定的帳戶，按按鈕的人換了，錢的去向不變。",
+      "diagram": {
+        "caption": "兩個選項只差「誰能按送出」；收款帳戶在兩邊都只有擁有者能改。",
+        "svg": "<svg viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"提領流程：誰能按送出，錢一律匯到擁有者設定的帳戶\" font-family=\"sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"currentColor\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\" stroke=\"none\"/></marker></defs><rect x=\"20\" y=\"30\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"95\" y=\"60\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">擁有者</text><rect x=\"20\" y=\"120\" width=\"150\" height=\"50\" rx=\"8\" class=\"hl\" stroke-dasharray=\"5 4\"/><text x=\"95\" y=\"150\" text-anchor=\"middle\" class=\"hl-t\">財務／助理（B 才有）</text><rect x=\"280\" y=\"75\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"355\" y=\"105\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">送出提領</text><rect x=\"540\" y=\"75\" width=\"160\" height=\"50\" rx=\"8\"/><text x=\"620\" y=\"105\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">擁有者的收款帳戶</text><line x1=\"170\" y1=\"55\" x2=\"278\" y2=\"92\" marker-end=\"url(#ar)\"/><line x1=\"170\" y1=\"145\" x2=\"278\" y2=\"110\" class=\"hl\" stroke-dasharray=\"5 4\" marker-end=\"url(#ar)\"/><line x1=\"430\" y1=\"100\" x2=\"538\" y2=\"100\" marker-end=\"url(#ar)\"/><text x=\"484\" y=\"90\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">匯款</text><text x=\"620\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-size=\"12\">只有擁有者能改</text></svg>"
+      },
+      "evidence": "客服 O 研究：只有擁有者能提領時，員工很可能回頭共用擁有者帳號。Apple Podcasts Connect 有專職 Finance 角色。",
+      "options": [
+        {"key": "A", "label": "「送出提領」可指派，預設只有擁有者", "recommended": true,
+         "pros": ["財務可以自己處理，不必共用擁有者帳號", "錢的去向不變"],
+         "cons": ["多一個權限要解釋", "推翻 12/8 的決定"],
+         "impact": "Phase 2 權限清單、角色編輯器"},
+        {"key": "B", "label": "維持 12/8：提領與收款資訊都只有擁有者",
+         "pros": ["最簡單，不用新權限"],
+         "cons": ["財務只能請擁有者按，或共用帳號"],
+         "impact": "無"}
+      ]
+    },
+    {
+      "id": "D44", "group": "g7",
+      "title": "頭像選單的「切換頻道」併入側欄切換器",
+      "tags": ["新"], "blocks": "Studio 版面",
+      "context": "真實 Studio 的節目切換在右上角頭像選單。12/8 照 ClickUp 把組織與節目切換器放在側欄頂部，兩個入口會重複。",
+      "figures": [
+        {"src": "img/d44-a.png", "kind": "現況", "caption": "切換頻道與新增節目在頭像選單", "source": "示意草圖，依 Studio prod 重畫"},
+        {"src": "img/d44-b.png", "kind": "方向", "caption": "組織與節目切換器放在側欄頂部"}
+      ],
+      "evidence": "M：Studio 現況盤點。",
+      "options": [
+        {"key": "A", "label": "頭像選單拿掉切換頻道與新增節目，統一走側欄", "recommended": true,
+         "img": {"src": "img/d44-b.png", "caption": "只剩側欄一個入口"},
+         "pros": ["只有一個入口", "組織與節目的層級一眼看懂"],
+         "cons": ["老用戶要重新找入口"]},
+        {"key": "B", "label": "保留頭像選單的切換頻道，側欄只切組織",
+         "img": {"src": "img/d44-a.png", "caption": "頭像選單維持現狀"},
+         "pros": ["老用戶不用改習慣"],
+         "cons": ["兩個切換入口，層級混在一起"]}
+      ]
+    },
+    {
+      "id": "D21", "group": "g7",
+      "title": "邀請效期",
+      "context": "業界主流是 30 天；我們的邀請未接受也佔席。",
+      "resolved": "7 天（12/10 已定）",
+      "options": []
+    }
+  ]
+}
